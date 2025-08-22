@@ -21,7 +21,6 @@ app.use("/users", usersRouter);
 app.use("/api/admin", adminRouter);
 app.use("/api/questions", questionRouter);
 
-// getting-started.js
 const mongoose = require("mongoose");
 
 main().catch((err) => console.log(err));
@@ -35,8 +34,6 @@ async function main() {
       console.log("Database connected successfully", data.connection.name);
     });
 
-  // use `await mongoose.connect('mongodb://user:password@127.0.0.1:27017/test');` if your database has auth enabled
 }
 
 module.exports = app;
-// code ignored

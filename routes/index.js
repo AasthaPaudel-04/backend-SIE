@@ -3,9 +3,19 @@ const { verifyUserController } = require("../controller/indexController");
 const { validateTokenMiddleware } = require("../middleware/AuthMiddleware");
 var router = express.Router();
 
-/* GET home page. */
 router.get("/", function (req, res, next) {
-  res.render("index", { title: "Express" });
+
+  res.json({
+    message: "Welcome to Quiz API",
+    status: "Server is running",
+    version: "1.0.0",
+    endpoints: {
+      auth: "/api/verify/me",
+      questions: "/api/questions/set/list", 
+      users: "/users",
+      admin: "/api/admin"
+    }
+  });
 });
 
 router.get("/testing", function (req, res, next) {

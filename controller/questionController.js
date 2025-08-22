@@ -5,6 +5,7 @@ async function listQuestionSetController(req, res) {
   const questionSet = await QuestionSet.aggregate([
     {
       $project: {
+        _id: 1,
         title: 1,
         questionCount: { $size: { $ifNull: ["$questions", []] } },
       },

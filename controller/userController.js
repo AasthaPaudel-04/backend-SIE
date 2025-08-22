@@ -99,19 +99,85 @@ async function getUserListController(req, res) {
   });
 }
 
-async function updateProfileMeController(req, res) {}
+async function updateProfileMeController(req, res) {
+  const { id } = req.user;
+  const { bio, profilePicture, skills, github, linkedin, portfolioUrl } = req.body;
+
+  try {
+    const updatedProfile = await Profile.findOneAndUpdate(
+      { user: id },
+      {
+        bio: bio || "",
+        profilePicture: profilePicture || "",
+        skills: skills || [],
+        github: github || "",
+        linkedin: linkedin || "",
+        portfolioUrl: portfolioUrl || "",
+      },
+      { new: true, upsert: true } // Create if doesn't exist
+    );
+
+    res.status(200).json({
+      message: "Profile updated successfully",
+      profile: updatedProfile,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error updating profile",
+      error: error.message,
+    });
+  }
+}
+
 
 async function viewMyProfileController(req, res) {
   const { id } = req.user;
 
-  // same logic
+  try {
+    const profile = await Profile.findOne({ user: id }).populate('user', 'name email role');
+    
+    if (!profile) {
+      return res.status(404).json({
+        message: "Profile not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile retrieved successfully",
+      profile: profile,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error retrieving profile",
+      error: error.message,
+    });
+  }
 }
 
 async function viewProfileofUserController(req, res) {
   const { id } = req.params;
 
-  // same logic
+  try {
+    const profile = await Profile.findOne({ user: id }).populate('user', 'name email role');
+    
+    if (!profile) {
+      return res.status(404).json({
+        message: "Profile not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Profile retrieved successfully",
+      profile: profile,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error retrieving profile",
+      error: error.message,
+    });
+  }
 }
+
 
 module.exports = {
   createUserController,
